@@ -1,4 +1,4 @@
-setwd("C:/Users/mathe/OneDrive/Bureau/Cours M1 SSD/Inférence Causale")
+setwd("C:/Users/mathe/OneDrive/Bureau/Github/INF_CAUSAL/Simulation_simcausal")
 rm(list=ls())
 
 #Permet de simuler des données
@@ -33,17 +33,18 @@ head(data1)
 ATE1_vrai=eval.target(D1, n=1e6)
 ATE1_vrai$res #proche de 0.3
 
-ATE1_est=mean(data1$Y[data1$X==1])-mean(data1$Y[data1$X==0])
-
 ATE_est=function(D){
   df=sim(D,n=1000,verbose=FALSE)
   mean(df$Y[df$X==1])-mean(df$Y[df$X==0])
 }
 
+ATE1_est=mean(data1$Y[data1$X==1])-mean(data1$Y[data1$X==0])
+
 
 ##On fait un boxplot de l'effet causale moyen estimé
 boxplot(replicate(100,ATE_est(D1)),main="Effet causal moyen naïf")
 abline(a=ATE1_vrai$res,b=0,col="red",lwd=2)
+
 
 
 
@@ -68,24 +69,11 @@ ATE2_vrai=eval.target(D2, n=1e6)
 ATE2_vrai$res
 
 ##On fait un boxplot de l'effet causale moyen estimé
-boxplot(replicate(100,ATE_est(D2)),main="Effet causal moyen naïf")
-abline(a=ATE2_vrai$res,b=0,col="red",lwd=2)
-
 library(marginaleffects)
+est2_naif=replicate(100,ATE_est(D2))
+est2_regnaif=replicate(100,avg_comparisons(lm(Y ~ X, data = sim(D2,n=100,verbose=FALSE)), variables = "X")$estimate)
+est2_regcor=replicate(100,avg_comparisons(lm(Y ~ X + C, data = sim(D2,n=100,verbose=FALSE)), variables = "X")$estimate)
 
-boxplot(replicate(100,ATE_est(D2)),main="Effet causal moyen naïf")
-abline(a=ATE2_vrai$res,b=0,col="red",lwd=2)
-
-
-boxplot(replicate(100,avg_comparisons(lm(Y ~ X + C, data = sim(D2,n=1000,verbose=FALSE)), variables = "X")$estimate
-),main="Effet causal moyen regréssion")
-abline(a=ATE2_vrai$res,b=0,col="red",lwd=2)
-
-
-
-
-sim(D2,n=1000,verbose=FALSE)
-
-
-
+boxplot( data.frame(Naïf = est2_naif,Rég_naïf = est2_regnaif ,Rég_Corr = est2_regcor), main = "Estimation de l'effet causal moyen")
+abline(h = ATE2_vrai$res, col = "red", lwd = 2)
 
