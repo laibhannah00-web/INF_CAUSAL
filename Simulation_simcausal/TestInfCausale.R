@@ -1,4 +1,3 @@
-setwd("C:/Users/mathe/OneDrive/Bureau/Github/INF_CAUSAL/Simulation_simcausal")
 rm(list=ls())
 
 #Permet de simuler des données
