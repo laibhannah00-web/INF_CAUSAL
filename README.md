@@ -68,12 +68,11 @@ gantt
 
     section Analysis
     Meeting 14                                                  :milestone, m14, 2027-02-15, 0d
-    Critical analysis                                           :g1, 2027-02-15, 7d
     Meeting 15                                                  :milestone, m15, 2027-02-22, 0d
     Meeting 16                                                  :milestone, m16, 2027-03-01, 0d
-    Analysis                                                    :g2, 2027-03-01, 7d
     Meeting 17                                                  :milestone, m17, 2027-03-08, 0d
-    %% Semaine du 08-03 : tâche effacée sur le tableau, à compléter ici
+    Critical analysis                                           :g1, 2027-02-15, 21d
+
 
     section New method
     Meeting 18                                                  :milestone, m18, 2027-03-15, 0d
