@@ -39,6 +39,9 @@ gantt
     Additional literature review                                :b2, 2026-11-30, 6d
     Iterative specifications development                        :b3, 2026-12-07, 6d
 
+    Research & understanding                                    :cA, 2027-01-04, 21d
+
+
     section Current work
     Project work & problem statement slides creation            :active, c1, 2026-12-14, 4d
 
